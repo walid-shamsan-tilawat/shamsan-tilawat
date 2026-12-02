@@ -205,10 +205,10 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=2"></script>
-<script src="tar.js?v=2"></script>
+<script src="fard.js?v=3"></script>
+<script src="tar.js?v=3"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=2" onerror="window.AUDIO=[]"></script>
+<script src="recs1.js?v=3" onerror="window.AUDIO=[]"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -347,7 +347,7 @@ function khAudio(){const it=(DATA.audio||[]).filter(x=>x.c=='k');if(!it.length)r
 function audioHTML(cat){let r='';try{r=audioHTML0(cat)}catch(e){r=''}if(cat=='t'){const v=(DATA.taraweeh||[]).length;if(!/class="yr"|class="item/.test(r)&&v)return `<div class="note">لا تتوفر تسجيلات صوتية منفصلة هنا، هذه مقاطع الفيديو.</div>`+fardHTML('taraweeh');if(v&&fyear){const nn=(DATA.taraweeh||[]).filter(x=>yearOf(x)==fyear&&/ليلة|ليالي/.test(x.t));if(nn.length)r+=`<h3 class="mh">ليالي القناة (يوتيوب، لا تعمل في الخلفية) · ${nn.length}</h3>`+taraweehPage(nn)}if(v&&!fyear)r+=`<div class="note" style="margin-top:12px">ليالٍ أكثر متوفرة في المقاطع المرئية. <button class="btn" style="background:var(--acc)" data-fm="v">عرض مقاطع الفيديو</button></div>`}return r}
 function audioHTML0(cat){const items=DATA.audio.filter(x=>(x.c||'f')==cat);const ys={};items.forEach(x=>{const h=hdate(x);const y=h?String(h.y):(((x.m||'')[0]=='h')?x.m.slice(1):'غير مؤرخ');(ys[y]=ys[y]||[]).push(x)});
  const ykeys=Object.keys(ys).sort((a,b)=>(a=='غير مؤرخ')-(b=='غير مؤرخ')||b.localeCompare(a));
- if(fyear&&ys[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>عام ${fyear} هـ · ${ys[fyear].length} تسجيل</h2>`+(cat=='t'?ys[fyear].slice().sort((a,b)=>(((hdate(a)||{}).m)||0)-(((hdate(b)||{}).m)||0)||(((hdate(a)||{}).d)||0)-(((hdate(b)||{}).d)||0)).map(arow).join(''):yearPage(ys[fyear],hdate,arow));
+ if(fyear&&ys[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>عام ${fyear} هـ · ${ys[fyear].length} تسجيل</h2>`+(cat=='t'?groupNights(ys[fyear],arow):yearPage(ys[fyear],hdate,arow));
  return `<div class="fold">`+ykeys.map(y=>`<div class="yr" data-fyear="${y}"><span class="fic"></span>عام ${y}${y=='غير مؤرخ'?'':' هـ'}<small>التسجيلات (${ys[y].length})</small></div>`).join('')+`</div>`}
 let dip=null;const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone)$('#inst').style.display=''});
@@ -366,8 +366,14 @@ function yearPage(items,hfn,rowFn){const ym={};items.forEach(x=>{const h=hfn(x)|
  let h=`<div class="midx">${idx}</div>`;
  mkeys.forEach(m=>{h+=`<h3 class="mh" id="mh-${m}">${m?('شهر '+m+(ym[m].mn?' · '+ym[m].mn:'')):'أخرى'}</h3>`+ym[m].items.map(rowFn).join('')});
  return h}
-function taraweehPage(items){const nt=x=>{if(x.n)return x.n;const m=((x.t||'').replace(/[٠-٩]/g,c=>AR.indexOf(c))).match(/ليلة\s*(\d{1,2})/);return m?+m[1]:99};
- const it=items.slice().sort((a,b)=>nt(a)-nt(b));return it.map(row).join('')}
+const ORDN=[['الحادية والعشرين',21],['الثانية والعشرين',22],['الثالثة والعشرين',23],['الرابعة والعشرين',24],['الخامسة والعشرين',25],['السادسة والعشرين',26],['السابعة والعشرين',27],['الثامنة والعشرين',28],['التاسعة والعشرين',29],['الحادية عشر',11],['الثانية عشر',12],['الثالثة عشر',13],['الرابعة عشر',14],['الخامسة عشر',15],['السادسة عشر',16],['السابعة عشر',17],['الثامنة عشر',18],['التاسعة عشر',19],['الأولى',1],['الثانية',2],['الثالثة',3],['الرابعة',4],['الخامسة',5],['السادسة',6],['السابعة',7],['الثامنة',8],['التاسعة',9],['العاشرة',10],['العشرين',20],['الثلاثين',30]];
+function nightOf(x){const t=(x.t||'').replace(/[٠-٩]/g,c=>AR.indexOf(c));let m=t.match(/(?:ليلة|الليلة)\s*(\d{1,2})\b/)||t.match(/\b(\d{1,2})\s*[-\/]\s*9\s*[-\/]\s*14\d\d/)||t.match(/\b(\d{1,2})\s*رمضان/)||t.match(/14\d\d\s*\/\s*9\s*\/\s*(\d{1,2})/);if(m&&+m[1]>=1&&+m[1]<=30)return +m[1];if(/ليلة|الليلة/.test(t)){for(const [k,v] of ORDN)if(t.includes(k))return v}return 0}
+function partRank(x){const t=x.t||'';let r=/قنوت|وتر/.test(t)?30:/تهجد|قيام/.test(t)?20:10;const s=x.s||'';if(/الأولى/.test(s))r+=0;else if(/الثانية/.test(s))r+=1;else if(/الأخيرة/.test(s))r+=2;return r}
+function groupNights(items,rowFn){const ex=[],g={},none=[];items.forEach(x=>{if(/قبس|مقتطف|لقطة/.test(x.t||'')){ex.push(x);return}const n=nightOf(x);if(n)(g[n]=g[n]||[]).push(x);else none.push(x)});
+ let h='';Object.keys(g).map(Number).sort((a,b)=>a-b).forEach(n=>{const best={};g[n].forEach(x=>{const r=partRank(x);if(!best[r]||(x.d||0)>(best[r].d||0)){if(best[r])ex.push(best[r]);best[r]=x}else ex.push(x)});const a=Object.values(best).sort((a,b)=>partRank(a)-partRank(b));h+=`<h3 class="mh">ليلة ${n} · ${a.length} ${a.length>1?'أجزاء':'تسجيل'}</h3>`+a.map(rowFn).join('')});
+ if(none.length)h+=`<h3 class="mh">تلاوات من الليالي · ${none.length}</h3>`+none.map(rowFn).join('');
+ if(ex.length)h+=`<h3 class="mh">مقتطفات ومقاطع إضافية · ${ex.length}</h3>`+ex.map(rowFn).join('');return h}
+function taraweehPage(items){return groupNights(items,row)}
 function fardHTML(k){k=k||'fard';const items=DATA[k];const g={};items.forEach(x=>(g[yearOf(x)]=g[yearOf(x)]||[]).push(x));const und=(g['غير مؤرخ']||[]).length;if(und>items.length*0.5)return listHTML(items);const ys=Object.keys(g).sort((a,b)=>(a=='غير مؤرخ')-(b=='غير مؤرخ')||b.localeCompare(a));
  if(fyear&&g[fyear])return `<button class="back" data-fback="1">→ السنوات</button><h2>عام ${fyear} هـ · ${g[fyear].length} ${k=='taraweeh'?'ليلة ومقطع':'تسجيل'}</h2>`+(k=='taraweeh'?taraweehPage(g[fyear]):yearPage(g[fyear],hmonV,row));
  return `<div class="fold">`+ys.map(y=>`<div class="yr" data-fyear="${y}"><span class="fic"></span>${y=='غير مؤرخ'?y:'عام '+y+' هـ'}<small>التلاوات (${g[y].length})</small></div>`).join('')+`</div>`}
