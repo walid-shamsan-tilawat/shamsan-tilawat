@@ -206,13 +206,14 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=11"></script>
-<script src="tar.js?v=11"></script>
+<script src="fard.js?v=12"></script>
+<script src="tar.js?v=12"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=11" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=11" onerror="void 0"></script>
-<script src="recs3.js?v=11" onerror="void 0"></script>
-<script src="clips.js?v=11" onerror="void 0"></script>
+<script src="recs1.js?v=12" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=12" onerror="void 0"></script>
+<script src="recs3.js?v=12" onerror="void 0"></script>
+<script src="hide.js?v=12" onerror="void 0"></script>
+<script src="clips.js?v=12" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -392,7 +393,7 @@ function taraweehPage(items){return groupNights(items,row)}
 const PRAY=[['فجر','f'],['الفجر','f'],['ظهر','z'],['عصر','a'],['مغرب','m'],['عشاء','i'],['جمعة','j'],['الجمعة','j']];
 function prayOf(t){t=t||'';for(const [k,v] of PRAY)if(t.includes(k))return v;return ''}
 const EXC=/قبس|مقتطف|لقطة|خواتيم|من آية|إلى آية|عطرة|نادرة|مُلئت|روائع/;
-(function(){const rm=new Set();
+(function(){const rm=new Set();const HS=window.HIDE||{};Object.keys(DATA).forEach(k=>{if(Array.isArray(DATA[k]))DATA[k]=DATA[k].filter(x=>!(x.id in HS))});window.HS=HS;
  function dd(list,keyfn){const g={};list.forEach(x=>{if(EXC.test(x.t||''))return;const k=keyfn(x);if(!k)return;(g[k]=g[k]||[]).push(x)});
   Object.values(g).forEach(a=>{if(a.length<2)return;a.sort((p,q)=>((q.a?1:0)-(p.a?1:0))||((q.d||0)-(p.d||0)));const keep=a[0];a.slice(1).forEach(x=>{rm.add(x.id);if(!x.a&&keep.a&&!keep._v)keep._v=x;})})}
  dd(DATA.audio.filter(x=>(x.c||'f')=='f'),x=>{const pr=prayOf(x.t);return pr&&x.k?x.k+pr:''});
