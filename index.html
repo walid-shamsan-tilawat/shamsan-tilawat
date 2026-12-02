@@ -205,10 +205,11 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=4"></script>
-<script src="tar.js?v=4"></script>
+<script src="fard.js?v=5"></script>
+<script src="tar.js?v=5"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=4" onerror="window.AUDIO=[]"></script>
+<script src="recs1.js?v=5" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=5" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -383,6 +384,7 @@ const EXC=/قبس|مقتطف|لقطة|خواتيم|من آية|إلى آية|ع�
   Object.values(g).forEach(a=>{if(a.length<2)return;a.sort((p,q)=>((q.a?1:0)-(p.a?1:0))||((q.d||0)-(p.d||0)));const keep=a[0];a.slice(1).forEach(x=>{rm.add(x.id);if(!x.a&&keep.a&&!keep._v)keep._v=x;})})}
  dd(DATA.audio.filter(x=>(x.c||'f')=='f'),x=>{const pr=prayOf(x.t);return pr&&x.k?x.k+pr:''});
  dd(DATA.fard,x=>{const h=hmonV(x);const pr=prayOf(x.t);return h&&h.m&&h.d&&pr?h.y+'-'+h.m+'-'+h.d+pr:''});
+ {const KV={'tg247':'_PnzL-VD8aU','tg326':'MQ8REmFZ8cY','tg431':'qKpDfrXSNck'};DATA.audio.forEach(x=>{const v=KV[x.id];if(v){const o=(DATA.khutab||[]).find(z=>z.id==v);if(o){x._v=o;rm.add(v)}}});['khutab','latest','library'].forEach(k=>{if(DATA[k])DATA[k]=DATA[k].filter(z=>!Object.values(KV).includes(z.id))})}
  window.RMV=rm;
  if(rm.size){DATA.audio=DATA.audio.filter(x=>!rm.has(x.id));['fard','latest','library','top'].forEach(k=>{if(DATA[k])DATA[k]=DATA[k].filter(x=>!rm.has(x.id))})}})();
 let tf=null;window.TQ=null;
