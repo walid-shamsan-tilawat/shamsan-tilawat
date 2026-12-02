@@ -1,0 +1,20 @@
+name: import-tg
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/import-tg.yml']
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p audio/tg
+          gh release download tg1 -R "$GITHUB_REPOSITORY" -D audio/tg --clobber
+          ls audio/tg | wc -l; du -sh audio/tg
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add audio; git commit -m "add audio" && git push
