@@ -12,9 +12,10 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p audio/tg
+          rm -rf audio/tg; mkdir -p audio/tg
           gh release download tg1 -R "$GITHUB_REPOSITORY" -D audio/tg --clobber
+          cd audio/tg; for f in *; do n=$(echo "$f" | sed -E 's/^[0-9]+-//'); [ "$f" != "$n" ] && mv -n "$f" "$n"; done; cd ../..
           ls audio/tg | wc -l; du -sh audio/tg
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add audio; git commit -m "add audio" && git push
+          git add -A audio; git commit -m "add audio" && git push
