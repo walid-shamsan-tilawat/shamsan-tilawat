@@ -14,6 +14,8 @@ jobs:
         run: |
           rm -rf audio/tg; mkdir -p audio/tg
           gh release download tg1 -R "$GITHUB_REPOSITORY" -D audio/tg --clobber
+          mkdir -p t2; gh release download tg2 -R "$GITHUB_REPOSITORY" -D t2 --clobber
+          for f in t2/*; do n=$(basename "$f" | sed -E 's/^[0-9]+-//; s/^tgfix_//'); mv -f "$f" "audio/tg/$n"; done; rm -rf t2
           cd audio/tg; for f in *; do n=$(echo "$f" | sed -E 's/^[0-9]+-//'); [ "$f" != "$n" ] && mv -n "$f" "$n"; done; cd ../..
           ls audio/tg | wc -l; du -sh audio/tg
       - run: |
