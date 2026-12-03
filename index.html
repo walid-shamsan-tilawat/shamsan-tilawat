@@ -174,7 +174,7 @@ function go(){sessionStorage.setItem('seen','1');s.classList.add('out')}
 setTimeout(go,3000)})();
 </script>
 <header>
- <div class="top"><div><h1>تلاوات الشيخ الوليد الشمسان</h1><div class="sub">إمام المسجد الحرام · استمع وتصفّح وشارك</div></div>
+ <div class="top"><div><h1>تلاوات الشيخ الوليد الشمسان</h1><div class="sub">إمام الحرم المكي · استمع وتصفّح وشارك</div></div>
  <span id="hbtns"><button class="btn" id="inst" style="display:none">تثبيت التطبيق</button> <button class="btn" id="mode" title="الوضع الليلي">ليلي</button></span></div>
 </header>
 <nav id="nav"></nav>
@@ -206,14 +206,14 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=13"></script>
-<script src="tar.js?v=13"></script>
+<script src="fard.js?v=16"></script>
+<script src="tar.js?v=16"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=13" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=13" onerror="void 0"></script>
-<script src="recs3.js?v=13" onerror="void 0"></script>
-<script src="hide.js?v=13" onerror="void 0"></script>
-<script src="clips.js?v=13" onerror="void 0"></script>
+<script src="recs1.js?v=16" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=16" onerror="void 0"></script>
+<script src="recs3.js?v=16" onerror="void 0"></script>
+<script src="hide.js?v=16" onerror="void 0"></script>
+<script src="clips.js?v=16" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -252,7 +252,7 @@ function render(){nav();const v=$('#view');let h='';document.body.classList.togg
  else if(tab=='shorts'){const C=(DATA.clips&&DATA.clips.length)?DATA.clips:null;if(C){h=`<h2>المقاطع</h2><div class="note">مقتطفات من صلوات الشيخ. اضغط لتشغيلها بملء الشاشة، ومرّر للمقطع التالي. زر ⬇ يحفظ المقطع في جهازك.</div><div class="grid">`+C.map((x,i)=>shc(x)).join('')+`</div>`}else{h=`<h2>أحدث ١٠ لقطات</h2><div class="grid">`+DATA.shorts.slice(0,10).map((x,i)=>sh(x,i+1)).join('')+`</div><h2>لقطات سابقة</h2><div class="grid">`+DATA.shorts.slice(10).map(sh).join('')+`</div>`}}
  else if(tab=='mushaf'){h=`<h2>السور الكاملة</h2><div class="note">سور كاملة بصوت الشيخ من القناة الرسمية على يوتيوب.</div>`+listHTML(DATA.complete)}
  else if(tab=='fav'){h=`<h2>المفضلة</h2>`+listHTML(favs.map(i=>all[i]).filter(Boolean))+`<h2>قوائم التشغيل</h2><div class="pl"><input class="search" id="newpl" placeholder="اسم قائمة جديدة" style="margin:0"><button class="btn" style="background:var(--acc)" id="mkpl">إنشاء</button></div>`+Object.entries(lists).map(([n,ids])=>`<h2 style="font-size:15px">${esc(n)} (${ids.length})</h2>`+listHTML(ids.map(i=>all[i]).filter(Boolean))).join('')+`<div class="empty">المفضلة والقوائم محفوظة على هذا الجهاز.</div>`}
- else if(tab=='about'){h=`<h2>عن الشيخ</h2><div class="card">فضيلة الشيخ الوليد بن خالد الشمسان، إمام المسجد الحرام. يضم الموقع تلاوات الشيخ المنشورة على قناته الرسمية في يوتيوب.<br><br>
+ else if(tab=='about'){h=`<h2>عن الشيخ</h2><div class="card">فضيلة الشيخ الوليد بن خالد الشمسان، إمام الحرم المكي. يضم الموقع تلاوات الشيخ المنشورة على قناته الرسمية في يوتيوب.<br><br>
  <a href="https://www.youtube.com/channel/UCj8hR8bAzjbXf-RPzda6Lww" target="_blank" rel="noopener">قناة التلاوات على يوتيوب</a><br><a href="https://www.youtube.com/@Badr-Al-Turki" target="_blank" rel="noopener">قناة البث المباشر على يوتيوب</a><br><br><small>كل المحتوى مضمّن من يوتيوب ويعود لأصحابه.</small></div>`}
  v.innerHTML=h;const qi_=$('#q');if(qi_)qi_.oninput=e=>{q=e.target.value;const r=DATA.library.filter(x=>!q||x.t.includes(q));$('#res').innerHTML=listHTML(r.slice(0,80))}}
 function pu(f){return f.replace(/\/([wb])\/(\d+)\.mp4$/,'/$1p/$2.jpg')}function shc(x){return `<div class="short" data-play="${x.id}"><img loading="lazy" src="${pu(x.f)}" alt=""><span>${esc(clean(x.t))}</span></div>`}
