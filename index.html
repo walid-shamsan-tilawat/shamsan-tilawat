@@ -206,14 +206,14 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=18"></script>
-<script src="tar.js?v=18"></script>
+<script src="fard.js?v=19"></script>
+<script src="tar.js?v=19"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=18" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=18" onerror="void 0"></script>
-<script src="recs3.js?v=18" onerror="void 0"></script>
-<script src="hide.js?v=18" onerror="void 0"></script>
-<script src="clips.js?v=18" onerror="void 0"></script>
+<script src="recs1.js?v=19" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=19" onerror="void 0"></script>
+<script src="recs3.js?v=19" onerror="void 0"></script>
+<script src="hide.js?v=19" onerror="void 0"></script>
+<script src="clips.js?v=19" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['about','نبذة عن الشيخ'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد']];
@@ -420,7 +420,7 @@ function taraTab(){const L=[...DATA.taraweeh,...DATA.audio.filter(x=>x.c=='t')];
  if(!tf)return `<button class="back" data-fback="1">→ السنوات</button><h2>رمضان ${fyear} هـ</h2><div class="fold">`+F.map(([k,n,a])=>`<div class="yr" data-tfold="${k}"><span class="fic"></span>${n}<small>(${a.length})</small></div>`).join('')+`</div>`;
  const f=F.find(z=>z[0]==tf);let a=f[2];window.TQ=a;
  let h=`<button class="back" data-tback="1">→ رمضان ${fyear} هـ</button><h2>${f[1]} · ${a.length}</h2>`;
- if(tf=='n'){let last=-1;a.forEach(x=>{if(x.d>5000&&!x.a){h+=`<h3 class="mh">إصدار شامل</h3>`+rowT(x);return}const n=nOf(x);if(n!=last){h+=`<h3 class="mh">ليلة ${n}</h3>`;last=n}h+=rowT(x)})}else h+=a.length?a.map(rowT).join(''):'<div class="empty">لا توجد تسجيلات</div>';
+ if(tf=='n'){let last=-1;a.forEach(x=>{if(x.d>5000){h+=`<h3 class="mh">إصدار شامل</h3>`+rowT(x);return}const n=nOf(x);if(n!=last){h+=`<h3 class="mh">ليلة ${n}</h3>`;last=n}h+=rowT(x)})}else h+=a.length?a.map(rowT).join(''):'<div class="empty">لا توجد تسجيلات</div>';
  return h}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tfold]');if(t){tf=t.dataset.tfold;render();scrollTo(0,0);return}if(e.target.closest('[data-tback]')){tf=null;render();return}if(e.target.closest('[data-fback]')&&tf){tf=null;e.stopImmediatePropagation();render();return}const y=e.target.closest('[data-fyear]');if(y)tf=null},true);
 
