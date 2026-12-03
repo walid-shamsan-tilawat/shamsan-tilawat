@@ -162,6 +162,7 @@ body.dark .hero .ht{color:#b7ac93}
 #pclose,#fstop{font-size:20px;font-weight:700;min-width:44px;min-height:44px;touch-action:manipulation}
 #pclose{color:var(--ink)}
 #full .fh #fstop{padding:8px 12px}
+.rsb{margin:14px 16px}.rsr{padding:6px 0;font-size:15px}.rsr small{color:var(--mut,#777);margin-inline-end:6px}.rsr b{color:var(--g,#0b5d46)}
 </style>
 </head>
 <body>
@@ -206,14 +207,15 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=20"></script>
-<script src="tar.js?v=20"></script>
+<script src="fard.js?v=21"></script>
+<script src="tar.js?v=21"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=20" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=20" onerror="void 0"></script>
-<script src="recs3.js?v=20" onerror="void 0"></script>
-<script src="hide.js?v=20" onerror="void 0"></script>
-<script src="clips.js?v=20" onerror="void 0"></script>
+<script src="recs1.js?v=21" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=21" onerror="void 0"></script>
+<script src="recs3.js?v=21" onerror="void 0"></script>
+<script src="roster.js?v=21" onerror="window.ROSTER=null"></script>
+<script src="hide.js?v=21" onerror="void 0"></script>
+<script src="clips.js?v=21" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['about','نبذة عن الشيخ'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد']];
@@ -234,8 +236,9 @@ function row(x,list,i){const f=favs.includes(x.id);return `<div class="item ${qu
  <button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button><button class="ic" data-add="${x.id}" title="إضافة لقائمة">＋</button></div>`}
 function listHTML(items){return items.length?items.map((x,i)=>row(x)).join(''):'<div class="empty">لا توجد نتائج</div>'}
 function searchBox(ph){return `<input class="search" id="q" placeholder="${ph}" value="${esc(q)}">`}
+function rosterBox(){const R=window.ROSTER;if(!R||!R.from||!R.to)return '';const n=Date.now();if(n<new Date(R.from+'T00:00:00+03:00').getTime()||n>new Date(R.to+'T23:59:59+03:00').getTime()+864e5)return '';const L=R.lead||[],V=R.reserve||[];let b='';if(!L.length&&!V.length)b='<div class="rsr">لا يوجد فروض لهذا الأسبوع</div>';else{if(L.length)b+='<div class="rsr"><small>إمام</small> '+L.map(x=>'<b>'+x+'</b>').join(' · ')+'</div>';if(V.length)b+='<div class="rsr"><small>إمام احتياطي</small> '+V.map(x=>'<b>'+x+'</b>').join(' · ')+'</div>'}return '<div class="card rsb"><h3 style="margin:0 0 8px;font-size:16px">جدول الشيخ هذا الأسبوع</h3>'+b+'</div>'}
 function render(){nav();const v=$('#view');let h='';document.body.classList.toggle('home',tab=='home');document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tb==tab));
- if(tab=='home'){h=`<div class="hic"><button id="hmenu" title="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="hsearch" title="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button></div><div class="hero"><div class="ht">تلاوات فضيلة الشيخ</div><div class="hn">الوليد بن خالد الشمسان</div></div><div class="orn"><button data-go="fard">تلاوات الفروض</button><button data-go="taraweeh">تلاوات التراويح</button><button data-go="mushaf">السور الكاملة</button><button data-go="latest">آخر الإضافات</button></div><div class="soc"><a class="roset" href="https://www.youtube.com/channel/UCj8hR8bAzjbXf-RPzda6Lww" target="_blank" rel="noopener" title="يوتيوب"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1-1.7-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4c-1 .3-1.7 1-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1 1.7 2 2 1.8.4 8.5.4 8.5.4s6.7 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.8.5-5.6.5-5.6zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a><a class="roset" href="https://t.me/tilawatalshmsan" target="_blank" rel="noopener" title="تيليجرام"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></a></div>`;queueSrc=()=>DATA.latest}
+ if(tab=='home'){h=`<div class="hic"><button id="hmenu" title="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="hsearch" title="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button></div><div class="hero"><div class="ht">تلاوات فضيلة الشيخ</div><div class="hn">الوليد بن خالد الشمسان</div></div><div class="orn"><button data-go="fard">تلاوات الفروض</button><button data-go="taraweeh">تلاوات التراويح</button><button data-go="mushaf">السور الكاملة</button><button data-go="latest">آخر الإضافات</button></div>${rosterBox()}<div class="soc"><a class="roset" href="https://www.youtube.com/channel/UCj8hR8bAzjbXf-RPzda6Lww" target="_blank" rel="noopener" title="يوتيوب"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1-1.7-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4c-1 .3-1.7 1-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1 1.7 2 2 1.8.4 8.5.4 8.5.4s6.7 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.8.5-5.6.5-5.6zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a><a class="roset" href="https://t.me/tilawatalshmsan" target="_blank" rel="noopener" title="تيليجرام"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></a></div>`;queueSrc=()=>DATA.latest}
  else if(tab=='latest'){h=`<h2>آخر الإضافات</h2>`+listHTML(DATA.latest);queueSrc=()=>DATA.latest}
  else if(tab=='extra'){h=`<h2>الدروس والمحاضرات</h2>`+(DATA.lectures.length?listHTML(DATA.lectures):'<div class="empty">لا توجد مقاطع</div>')}
  else if(tab=='read'){if(qsurah){h=`<button class="back" data-rback="1">→ السور</button><h2>${esc(DATA.mushaf[qsurah-1].t)}</h2><div class="qpage" id="qpg"><div class="empty">جارٍ تحميل السورة...</div></div>`;setTimeout(()=>loadSurah(qsurah),0)}else{h=`<h2>قراءة القرآن الكريم</h2><div class="grid">`+DATA.mushaf.map((x,i)=>`<div class="surah" data-surah="${i+1}">${esc(x.t)}<small>${i+1}</small></div>`).join('')+`</div>`}}
