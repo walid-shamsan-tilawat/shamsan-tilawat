@@ -206,14 +206,14 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=16"></script>
-<script src="tar.js?v=16"></script>
+<script src="fard.js?v=17"></script>
+<script src="tar.js?v=17"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=16" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=16" onerror="void 0"></script>
-<script src="recs3.js?v=16" onerror="void 0"></script>
-<script src="hide.js?v=16" onerror="void 0"></script>
-<script src="clips.js?v=16" onerror="void 0"></script>
+<script src="recs1.js?v=17" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=17" onerror="void 0"></script>
+<script src="recs3.js?v=17" onerror="void 0"></script>
+<script src="hide.js?v=17" onerror="void 0"></script>
+<script src="clips.js?v=17" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد'],['about','عن الشيخ']];
@@ -243,7 +243,7 @@ function render(){nav();const v=$('#view');let h='';document.body.classList.togg
  else if(tab=='library'){const r=DATA.library.filter(x=>!q||x.t.includes(q));h=searchBox('ابحث عن سورة أو تلاوة...')+`<div id="res">${listHTML(r.slice(0,80))}</div>`+(r.length>80?`<div class="empty">يظهر أول 80 من ${r.length}، استخدم البحث للتضييق</div>`:'');}
 
  else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات.</div>`+(DATA.khutab.length||DATA.audio.some(x=>x.c=='k')?((fyear?'':khAudio())+fardHTML('khutab')):'<div class="empty">لا توجد خطب منشورة للشيخ في قنواته الرسمية حتى الآن. ستُضاف هنا عند توفرها.</div>')}
- else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل. المصدر: Haramain Recordings وأرشيف الإنترنت.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو من قناة تلاوات د. الوليد الشمسان في يوتيوب. الفيديو لا يعمل في الخلفية، استخدم «تسجيلات صوتية» للخلفية.</div>`+fardHTML())}
+ else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل. المصدر: Haramain Recordings وأرشيف الإنترنت.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو لصلوات لا يتوفر لها تسجيل صوتي بعد. كل صلاة لها تسجيل صوتي تجدها في «تسجيلات صوتية»، وهناك تعمل في الخلفية.</div>`+fardHTML())}
  else if(tab=='audiot'){tab='taraweeh';return render()}
  else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ الوليد الشمسان في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
  else if(tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2><div class="note">اختر عام رمضان، ثم ليالي التراويح أو الروائع أو السور المكتملة أو الأدعية. كل ليلة تظهر مرة واحدة، والصوتي يعمل في الخلفية.</div>`+taraTab()}
@@ -393,7 +393,7 @@ function taraweehPage(items){return groupNights(items,row)}
 const PRAY=[['فجر','f'],['الفجر','f'],['ظهر','z'],['عصر','a'],['مغرب','m'],['عشاء','i'],['جمعة','j'],['الجمعة','j']];
 function prayOf(t){t=t||'';for(const [k,v] of PRAY)if(t.includes(k))return v;return ''}
 const EXC=/قبس|مقتطف|لقطة|خواتيم|من آية|إلى آية|عطرة|نادرة|مُلئت|روائع/;
-(function(){const rm=new Set();const HS=window.HIDE||{};Object.keys(DATA).forEach(k=>{if(Array.isArray(DATA[k]))DATA[k]=DATA[k].filter(x=>!(x.id in HS))});window.HS=HS;
+(function(){const rm=new Set();const HS=window.HIDE||{};Object.keys(DATA).forEach(k=>{if(Array.isArray(DATA[k]))DATA[k]=DATA[k].filter(x=>!(x.id in HS))});window.HS=HS;if(window.HIDEFV&&Array.isArray(DATA.fard))DATA.fard=DATA.fard.filter(x=>!(x.id in window.HIDEFV));
  function dd(list,keyfn){const g={};list.forEach(x=>{if(EXC.test(x.t||''))return;const k=keyfn(x);if(!k)return;(g[k]=g[k]||[]).push(x)});
   Object.values(g).forEach(a=>{if(a.length<2)return;a.sort((p,q)=>((q.a?1:0)-(p.a?1:0))||((q.d||0)-(p.d||0)));const keep=a[0];a.slice(1).forEach(x=>{rm.add(x.id);if(!x.a&&keep.a&&!keep._v)keep._v=x;})})}
  dd(DATA.audio.filter(x=>(x.c||'f')=='f'),x=>{const pr=prayOf(x.t);return pr&&x.k?x.k+pr:''});
