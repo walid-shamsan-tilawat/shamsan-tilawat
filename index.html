@@ -206,14 +206,14 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=19"></script>
-<script src="tar.js?v=19"></script>
+<script src="fard.js?v=20"></script>
+<script src="tar.js?v=20"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=19" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=19" onerror="void 0"></script>
-<script src="recs3.js?v=19" onerror="void 0"></script>
-<script src="hide.js?v=19" onerror="void 0"></script>
-<script src="clips.js?v=19" onerror="void 0"></script>
+<script src="recs1.js?v=20" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=20" onerror="void 0"></script>
+<script src="recs3.js?v=20" onerror="void 0"></script>
+<script src="hide.js?v=20" onerror="void 0"></script>
+<script src="clips.js?v=20" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['about','نبذة عن الشيخ'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد']];
@@ -409,7 +409,7 @@ function taraBuild(y){const L=[...DATA.taraweeh,...DATA.audio.filter(x=>x.c=='t'
  L.forEach(x=>{const c=clsT(x);if(c=='n'){const k=nOf(x)+'|'+partRank(x);(g[k]=g[k]||[]).push(x)}else o[c].push(x)});
  Object.keys(g).forEach(k=>{const a=g[k].sort((p,q)=>((q.a?1:0)-(p.a?1:0))||((q.d||0)-(p.d||0)));const b=a[0];const v=a.find(z=>!z.a&&z!==b);if(b.a&&v)b._v=v;o.n.push(b);a.slice(1).forEach(z=>{if(!(b.a&&z===v))o.h.push(z)})});
  o.n.sort((a,b)=>nOf(a)-nOf(b)||partRank(a)-partRank(b));
- const seen={};o.r=o.r.filter(x=>{const k=Math.round((x.d||0)/60);if(seen[k])return false;seen[k]=1;return true});
+ const seen={};o.r=o.r.filter(x=>{const k=(x.a||'')+Math.round((x.d||0)/60);if(seen[k])return false;seen[k]=1;return true});
  ['h','s','d'].forEach(k=>{const sn={};o[k]=o[k].filter(x=>{const kk=(x.a?'a':'v')+(x.t||'').replace(/\s+/g,'')+(x.d||'');if(sn[kk])return false;sn[kk]=1;return true})});
  return o}
 function rowT(x){const r=x.a?arow(x):row(x);return x._v?r.replace(/<\/div>\s*$/,'')+`<button class="ic" data-play="${x._v.id}" title="مشاهدة الفيديو" style="font-size:12px">فيديو</button></div>`:r}
