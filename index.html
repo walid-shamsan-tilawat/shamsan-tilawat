@@ -207,15 +207,15 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=28"></script>
-<script src="tar.js?v=28"></script>
+<script src="fard.js?v=29"></script>
+<script src="tar.js?v=29"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=28" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=28" onerror="void 0"></script>
-<script src="recs3.js?v=28" onerror="void 0"></script>
-<script src="roster.js?v=28" onerror="window.ROSTER=null"></script>
-<script src="hide.js?v=28" onerror="void 0"></script>
-<script src="clips.js?v=28" onerror="void 0"></script>
+<script src="recs1.js?v=29" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=29" onerror="void 0"></script>
+<script src="recs3.js?v=29" onerror="void 0"></script>
+<script src="roster.js?v=29" onerror="window.ROSTER=null"></script>
+<script src="hide.js?v=29" onerror="void 0"></script>
+<script src="clips.js?v=29" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['about','نبذة عن الشيخ'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['audiom','السور الكاملة'],['audioq','مقتطفات صوتية'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد']];
@@ -436,7 +436,7 @@ function fardHTML(k){k=k||'fard';const items=DATA[k];const g={};items.forEach(x=
 document.addEventListener('click',e=>{const y=e.target.closest('[data-fyear]');if(y){fyear=y.dataset.fyear;render();scrollTo(0,0)}if(e.target.closest('[data-fback]')){fyear=null;render()}});
 document.addEventListener('click',e=>{const mj=e.target.closest('[data-mjump]');if(mj){const t=document.getElementById('mh-'+mj.dataset.mjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
 function openFull(){document.body.classList.add('fullp');syncFull()}
-function syncFull(){const id=queue[qi];if(!id)return;const x=all[id];$('#ftitle').textContent=clean(x.t);$('#ffav').textContent=favs.includes(id)?'★':'☆';$('#frep').classList.toggle('on',repeat);const sn={home:'الرئيسية',latest:'آخر الإضافات',library:'التلاوات',khutab:'الخطب',fard:'الفروض',audio:'الفروض',audiot:'التراويح',taraweeh:'التراويح',releases:'الإصدارات',top:'الأكثر استماعاً',extra:'منوعات',shorts:'اللقطات',mushaf:'المصحف المرتل',fav:'المفضلة',read:'قراءة القرآن',more:'المزيد'}[tab]||'تلاوات';const yv=isA?lab((hdate(x)||{}).key||x.m||''):yearOf(x);const yr=isA?yv:(yv=='غير مؤرخ'?yv:yv+'هـ');$('#fhead').textContent=yr;$('#fsub').textContent=sn+' ‹ '+yr+(isA?' · المصدر: '+(x.src||'Haramain Recordings'):' · الشيخ الوليد الشمسان');$('#fyt').style.display=isA?'none':''}
+function syncFull(){const id=queue[qi];if(!id)return;const x=all[id];$('#ftitle').textContent=clean(x.t);$('#ffav').textContent=favs.includes(id)?'★':'☆';$('#frep').classList.toggle('on',repeat);const sn={home:'الرئيسية',latest:'آخر الإضافات',library:'التلاوات',khutab:'الخطب',fard:'الفروض',audio:'الفروض',audiot:'التراويح',taraweeh:'التراويح',releases:'الإصدارات',top:'الأكثر استماعاً',extra:'منوعات',shorts:'اللقطات',mushaf:'المصحف المرتل',fav:'المفضلة',read:'قراءة القرآن',more:'المزيد'}[tab]||'تلاوات';const yv=isA?lab((hdate(x)||{}).key||x.m||''):yearOf(x);const yr=isA?yv:(yv=='غير مؤرخ'?yv:yv+'هـ');$('#fhead').textContent=yr;$('#fsub').textContent=sn+' ‹ '+yr+(isA?'':' · الشيخ الوليد الشمسان');$('#fyt').style.display=isA?'none':''}
 $('#fclose').onclick=()=>document.body.classList.remove('fullp');
 $('#ptitle').onclick=()=>{if(queue[qi])openFull()};
 $('#fyt').onclick=()=>{const id=queue[qi];if(id)window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener')};
