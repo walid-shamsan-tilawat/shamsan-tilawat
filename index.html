@@ -76,8 +76,8 @@ h2{font-size:18px;margin:18px 0 10px;color:var(--acc)}
 .sspin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(201,162,39,.25);border-top-color:#c9a227;animation:spspin 1s linear infinite;margin-top:18px}
 @keyframes spspin{to{transform:rotate(360deg)}}
 
-#full{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
-body.fullp #full{display:flex}
+#full{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;pointer-events:none;opacity:.6;transition:transform .42s cubic-bezier(.22,.9,.3,1),opacity .3s ease,visibility 0s linear .42s;will-change:transform}
+body.fullp #full{transform:translateY(0);visibility:visible;pointer-events:auto;opacity:1;transition:transform .42s cubic-bezier(.22,.9,.3,1),opacity .25s ease,visibility 0s}
 body.fullp{overflow:hidden}
 #full .fh{background:linear-gradient(135deg,#0b4f3a,#0f6b4f);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
 #full .fh b{flex:1;text-align:center}
@@ -202,20 +202,19 @@ setTimeout(go,3000)})();
 <div id="tabbar">
  <button data-tb="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h5v-5h4v5h5v-9"/></svg>الرئيسية</button>
  <button data-tb="read"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>قراءة القرآن</button>
- <button data-tb="shorts"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 3 3 4-4 4 4"/></svg>اللقطات</button>
  <button data-tb="fav"><svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.7z"/></svg>المفضلة</button>
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=24"></script>
-<script src="tar.js?v=24"></script>
+<script src="fard.js?v=25"></script>
+<script src="tar.js?v=25"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=24" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=24" onerror="void 0"></script>
-<script src="recs3.js?v=24" onerror="void 0"></script>
-<script src="roster.js?v=24" onerror="window.ROSTER=null"></script>
-<script src="hide.js?v=24" onerror="void 0"></script>
-<script src="clips.js?v=24" onerror="void 0"></script>
+<script src="recs1.js?v=25" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=25" onerror="void 0"></script>
+<script src="recs3.js?v=25" onerror="void 0"></script>
+<script src="roster.js?v=25" onerror="window.ROSTER=null"></script>
+<script src="hide.js?v=25" onerror="void 0"></script>
+<script src="clips.js?v=25" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['about','نبذة عن الشيخ'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد']];
@@ -223,10 +222,11 @@ let tab='home',queue=[],qi=-1,repeat=false,player=null,ready=false,pendingId=nul
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let favs=LS('favs',[]),lists=LS('lists',{'قائمتي':[]}),resume=LS('resume',{});
 const save=()=>{localStorage.setItem('favs',JSON.stringify(favs));localStorage.setItem('lists',JSON.stringify(lists))};
-DATA.audio=window.AUDIO||[];DATA.clips=window.CLIPS||[];DATA.extra=[];{const sn={};['latest','library','khutab','fard','top','complete'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(/خسوف|كسوف/.test(x.t)&&x.d>0&&!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}}));DATA.lectures.forEach(x=>{if(!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}})}const all={};['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','audio','extra'].forEach(k=>DATA[k].forEach(x=>all[x.id]=all[x.id]||x));
+window.NOVIDEO=true;window.VBAK={};DATA.audio=window.AUDIO||[];DATA.clips=window.CLIPS||[];DATA.extra=[];{const sn={};['latest','library','khutab','fard','top','complete'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(/خسوف|كسوف/.test(x.t)&&x.d>0&&!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}}));DATA.lectures.forEach(x=>{if(!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}})}const all={};['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','audio','extra'].forEach(k=>DATA[k].forEach(x=>all[x.id]=all[x.id]||x));
+if(window.NOVIDEO){['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','extra','clips'].forEach(k=>{window.VBAK[k]=DATA[k];DATA[k]=[]});DATA.latest=DATA.audio.slice().sort((a,b)=>(b.k||'0').localeCompare(a.k||'0')).slice(0,40)}
 const fmt=s=>{if(!s)return'';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')};
 const views=v=>v>=1e6?(v/1e6).toFixed(1)+' مليون':v>=1e3?Math.round(v/1e3)+' ألف':v;
-const clean=t=>t.replace(/#\S+/g,'').replace(/\s*\|\s*/g,' · ').trim();
+const clean=t=>t.replace(/#\S+/g,'').replace(/\s*\|\s*/g,' · ').replace(/\s*[·\-،]?\s*\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}/g,'').replace(/\s*·?\s*(?:المصدر|مصدر)\s*:?[^·]*/g,'').trim();
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function nav(){ $('#nav').innerHTML=tabs.map(([k,n])=>`<button class="${k==tab?'on':''}" data-t="${k}">${n}</button>`).join('');
  $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;q='';fyear=null;render();scrollTo(0,0)}}}
@@ -238,17 +238,17 @@ function listHTML(items){return items.length?items.map((x,i)=>row(x)).join(''):'
 function searchBox(ph){return `<input class="search" id="q" placeholder="${ph}" value="${esc(q)}">`}
 function rosterBox(){const R=window.ROSTER;if(!R||!R.from||!R.to)return '';const n=Date.now();if(n<new Date(R.from+'T00:00:00+03:00').getTime()||n>new Date(R.to+'T23:59:59+03:00').getTime()+864e5)return '';const L=R.lead||[],V=R.reserve||[];let b='';if(!L.length&&!V.length)b='<div class="rsr">لا يوجد فروض لهذا الأسبوع</div>';else{if(L.length)b+='<div class="rsr"><small>إمام</small> '+L.map(x=>'<b>'+x+'</b>').join(' · ')+'</div>';if(V.length)b+='<div class="rsr"><small>إمام احتياطي</small> '+V.map(x=>'<b>'+x+'</b>').join(' · ')+'</div>'}return '<div class="card rsb"><h3 style="margin:0 0 8px;font-size:16px">جدول الشيخ هذا الأسبوع</h3>'+b+'</div>'}
 function render(){nav();const v=$('#view');let h='';document.body.classList.toggle('home',tab=='home');document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tb==tab));
- if(tab=='home'){h=`<div class="hic"><button id="hmenu" title="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="hsearch" title="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button></div><div class="hero"><div class="ht">تلاوات فضيلة الشيخ</div><div class="hn">الوليد بن خالد الشمسان</div></div><div class="orn"><button data-go="fard">تلاوات الفروض</button><button data-go="taraweeh">تلاوات التراويح</button><button data-go="mushaf">السور الكاملة</button><button data-go="latest">آخر الإضافات</button></div>${rosterBox()}<div class="soc"><a class="roset" href="https://www.youtube.com/channel/UCj8hR8bAzjbXf-RPzda6Lww" target="_blank" rel="noopener" title="يوتيوب"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1-1.7-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4c-1 .3-1.7 1-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1 1.7 2 2 1.8.4 8.5.4 8.5.4s6.7 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.8.5-5.6.5-5.6zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a><a class="roset" href="https://t.me/tilawatalshmsan" target="_blank" rel="noopener" title="تيليجرام"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></a></div>`;queueSrc=()=>DATA.latest}
- else if(tab=='latest'){h=`<h2>آخر الإضافات</h2>`+listHTML(DATA.latest);queueSrc=()=>DATA.latest}
+ if(tab=='home'){h=`<div class="hic"><button id="hmenu" title="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="hsearch" title="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button></div><div class="hero"><div class="ht">تلاوات فضيلة الشيخ</div><div class="hn">الوليد بن خالد الشمسان</div></div><div class="orn"><button data-go="fard">تلاوات الفروض</button><button data-go="taraweeh">تلاوات التراويح</button><button data-go="latest">آخر الإضافات</button></div>${rosterBox()}<div class="soc"><a class="roset" href="https://www.youtube.com/channel/UCj8hR8bAzjbXf-RPzda6Lww" target="_blank" rel="noopener" title="يوتيوب"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1-1.7-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4c-1 .3-1.7 1-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1 1.7 2 2 1.8.4 8.5.4 8.5.4s6.7 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.8.5-5.6.5-5.6zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a><a class="roset" href="https://t.me/tilawatalshmsan" target="_blank" rel="noopener" title="تيليجرام"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></a></div>`;queueSrc=()=>DATA.latest}
+ else if(tab=='latest'){h=`<h2>آخر الإضافات</h2>`+DATA.latest.map(arow).join('');queueSrc=()=>DATA.latest}
  else if(tab=='extra'){h=`<h2>الدروس والمحاضرات</h2>`+(DATA.lectures.length?listHTML(DATA.lectures):'<div class="empty">لا توجد مقاطع</div>')}
  else if(tab=='read'){if(qsurah){h=`<button class="back" data-rback="1">→ السور</button><h2>${esc(DATA.mushaf[qsurah-1].t)}</h2><div class="qpage" id="qpg"><div class="empty">جارٍ تحميل السورة...</div></div>`;setTimeout(()=>loadSurah(qsurah),0)}else{h=`<h2>قراءة القرآن الكريم</h2><div class="grid">`+DATA.mushaf.map((x,i)=>`<div class="surah" data-surah="${i+1}">${esc(x.t)}<small>${i+1}</small></div>`).join('')+`</div>`}}
- else if(tab=='more'){const R=[['audio','الفروض صوتاً','تسجيلات كاملة تعمل في الخلفية'],['audiot','التراويح صوتاً','ليالي التراويح تعمل في الخلفية'],['khutab','الخطب',''],['extra','الدروس والمحاضرات',''],['library','مكتبة التلاوات','بحث في كل التلاوات'],['top','الأكثر استماعاً',''],['shorts','اللقطات',''],['about','نبذة عن الشيخ','السيرة والتعليم والجوائز']];h=`<h2>المزيد</h2>`+R.map(([k,n,x])=>`<div class="mrow" data-go="${k}"><span>${n}${x?` <small>· ${x}</small>`:''}</span><span>‹</span></div>`).join('')+`<h2>التطبيق</h2><div class="mrow" id="minst"><span>تثبيت التطبيق</span><span>‹</span></div><div class="mrow" id="mmode"><span>الوضع الليلي</span><span>‹</span></div>`}
+ else if(tab=='more'){const R=[['audio','الفروض صوتاً','تسجيلات كاملة تعمل في الخلفية'],['audiot','التراويح صوتاً','ليالي التراويح تعمل في الخلفية'],['khutab','الخطب',''],['about','نبذة عن الشيخ','السيرة والتعليم والجوائز']];h=`<h2>المزيد</h2>`+R.map(([k,n,x])=>`<div class="mrow" data-go="${k}"><span>${n}${x?` <small>· ${x}</small>`:''}</span><span>‹</span></div>`).join('')+`<h2>التطبيق</h2><div class="mrow" id="minst"><span>تثبيت التطبيق</span><span>‹</span></div><div class="mrow" id="mmode"><span>الوضع الليلي</span><span>‹</span></div>`}
  else if(tab=='library'){const r=DATA.library.filter(x=>!q||x.t.includes(q));h=searchBox('ابحث عن سورة أو تلاوة...')+`<div id="res">${listHTML(r.slice(0,80))}</div>`+(r.length>80?`<div class="empty">يظهر أول 80 من ${r.length}، استخدم البحث للتضييق</div>`:'');}
 
  else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات.</div>`+(DATA.khutab.length||DATA.audio.some(x=>x.c=='k')?((fyear?'':khAudio())+fardHTML('khutab')):'<div class="empty">لا توجد خطب منشورة للشيخ في قنواته الرسمية حتى الآن. ستُضاف هنا عند توفرها.</div>')}
- else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل. المصدر: Haramain Recordings وأرشيف الإنترنت.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو لصلوات لا يتوفر لها تسجيل صوتي بعد. كل صلاة لها تسجيل صوتي تجدها في «تسجيلات صوتية»، وهناك تعمل في الخلفية.</div>`+fardHTML())}
+ else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو لصلوات لا يتوفر لها تسجيل صوتي بعد. كل صلاة لها تسجيل صوتي تجدها في «تسجيلات صوتية»، وهناك تعمل في الخلفية.</div>`+fardHTML())}
  else if(tab=='audiot'){tab='taraweeh';return render()}
- else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ الوليد الشمسان في الحرم المكي. المصدر: Haramain Recordings (haramain.info). تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
+ else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ الوليد الشمسان في الحرم المكي. تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
  else if(tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2><div class="note">اختر عام رمضان، ثم ليالي التراويح أو الروائع أو السور المكتملة أو الأدعية. كل ليلة تظهر مرة واحدة، والصوتي يعمل في الخلفية.</div>`+taraTab()}
  else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
  else if(tab=='top'){h=`<h2>الأكثر استماعاً</h2>`+listHTML(DATA.top)}
@@ -260,8 +260,8 @@ function render(){nav();const v=$('#view');let h='';document.body.classList.togg
 function pu(f){return f.replace(/\/([wb])\/(\d+)\.mp4$/,'/$1p/$2.jpg')}function shc(x){return `<div class="short" data-play="${x.id}"><img loading="lazy" src="${pu(x.f)}" alt=""><span>${esc(clean(x.t))}</span></div>`}
 function sh(x,n){return `<div class="short" data-play="${x.id}">${n?`<b class="bd">${n}</b>`:''}<img loading="lazy" src="https://i.ytimg.com/vi/${x.id}/hq720.jpg" onerror="this.src='https://i.ytimg.com/vi/${x.id}/hqdefault.jpg'" alt=""><span>${esc(clean(x.t))}</span></div>`}
 let queueSrc=()=>DATA.library;
-let fmode=LS('fmode','a'),qsurah=null;const QCACHE={};
-function vtog(){return `<div class="vtog"><button class="${fmode=='a'?'on':''}" data-fm="a">تسجيلات صوتية</button><button class="${fmode=='v'?'on':''}" data-fm="v">مقاطع فيديو</button></div>`}
+let fmode='a',qsurah=null;const QCACHE={};
+function vtog(){return '';return `<div class="vtog"><button class="${fmode=='a'?'on':''}" data-fm="a">تسجيلات صوتية</button><button class="${fmode=='v'?'on':''}" data-fm="v">مقاطع فيديو</button></div>`}
 function loadSurah(n){const pg=document.getElementById('qpg');if(!pg)return;if(QCACHE[n]){pg.innerHTML=QCACHE[n];return}fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani').then(r=>r.json()).then(j=>{const ay=j.data.ayahs;let t=(n!=1&&n!=9)?'<div class="qb">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':'';t+=ay.map((a,i)=>{let x=a.text;if(i==0&&n!=1)x=x.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/,'');return x+' <span class="qn">﴿'+a.numberInSurah+'﴾</span>'}).join(' ');QCACHE[n]=t;const p2=document.getElementById('qpg');if(p2)p2.innerHTML=t}).catch(()=>{const p3=document.getElementById('qpg');if(p3)p3.innerHTML='<div class="empty">تعذّر تحميل النص. <a href="https://quran.com/'+n+'" target="_blank" rel="noopener">اقرأها على quran.com</a></div>'})}
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){tab=g.dataset.go;q='';fyear=null;qsurah=null;render();scrollTo(0,0);return}
@@ -357,9 +357,9 @@ function hdate(x){
   }catch(e){}
  }
  return x._h}
-DATA.audio.forEach(x=>{const h=hdate(x);if(h){if(h.txt){x.th=x.t.split(' · ')[0]+' · '+h.txt;x.g=x.t.split(' · ').slice(1).join(' · ')}HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
-function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.th||x.t)}</div><div class="info">${esc(x.s)}${x.g?' · '+x.g:''} · المصدر: ${x.src||'Haramain Recordings'}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
-function lab(m){if(HLAB[m])return HLAB[m];if(m[0]=='h')return 'سنة '+m.slice(1)+' هـ';return MN[+m.slice(5)-1]+' '+m.slice(0,4)}
+DATA.audio.forEach(x=>{const h=hdate(x);if(h){if(h.txt){}HLAB[h.key]=h.mn+' '+h.y+' هـ'}});
+function arow(x){const f=favs.includes(x.id);return `<div class="item ${queue[qi]==x.id?'playing':''}" data-id="${x.id}"><div class="aic" data-play="${x.id}">♪</div><div class="meta" data-play="${x.id}"><div class="ttl">${esc(x.th||x.t)}</div><div class="info">${esc(x.s)}</div></div><button class="ic fav" data-fav="${x.id}">${f?'★':'☆'}</button></div>`}
+function lab(m){if(HLAB[m])return HLAB[m];if(m[0]=='h')return 'سنة '+m.slice(1)+' هـ';return ''}
 function khAudio(){const it=(DATA.audio||[]).filter(x=>x.c=='k');if(!it.length)return '';return `<h3 class="mh">خطب صوتية · ${it.length} (تعمل في الخلفية)</h3>`+it.map(arow).join('')}
 function audioHTML(cat){let r='';try{r=audioHTML0(cat)}catch(e){r=''}if(cat=='t'){const v=(DATA.taraweeh||[]).length;if(!/class="yr"|class="item/.test(r)&&v)return `<div class="note">لا تتوفر تسجيلات صوتية منفصلة هنا، هذه مقاطع الفيديو.</div>`+fardHTML('taraweeh');if(v&&fyear){const nn=(DATA.taraweeh||[]).filter(x=>yearOf(x)==fyear&&/ليلة|ليالي/.test(x.t));if(nn.length)r+=`<h3 class="mh">ليالي القناة (يوتيوب، لا تعمل في الخلفية) · ${nn.length}</h3>`+taraweehPage(nn)}if(v&&!fyear)r+=`<div class="note" style="margin-top:12px">ليالٍ أكثر متوفرة في المقاطع المرئية. <button class="btn" style="background:var(--acc)" data-fm="v">عرض مقاطع الفيديو</button></div>`}return r}
 function audioHTML0(cat){const items=DATA.audio.filter(x=>(x.c||'f')==cat);const ys={};items.forEach(x=>{const h=hdate(x);const y=h?String(h.y):(((x.m||'')[0]=='h')?x.m.slice(1):'غير مؤرخ');(ys[y]=ys[y]||[]).push(x)});
