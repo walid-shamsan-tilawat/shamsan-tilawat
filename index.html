@@ -206,23 +206,23 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=25"></script>
-<script src="tar.js?v=25"></script>
+<script src="fard.js?v=26"></script>
+<script src="tar.js?v=26"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=25" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=25" onerror="void 0"></script>
-<script src="recs3.js?v=25" onerror="void 0"></script>
-<script src="roster.js?v=25" onerror="window.ROSTER=null"></script>
-<script src="hide.js?v=25" onerror="void 0"></script>
-<script src="clips.js?v=25" onerror="void 0"></script>
+<script src="recs1.js?v=26" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=26" onerror="void 0"></script>
+<script src="recs3.js?v=26" onerror="void 0"></script>
+<script src="roster.js?v=26" onerror="window.ROSTER=null"></script>
+<script src="hide.js?v=26" onerror="void 0"></script>
+<script src="clips.js?v=26" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
-const tabs=[['home','الرئيسية'],['about','نبذة عن الشيخ'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد']];
+const tabs=[['home','الرئيسية'],['about','نبذة عن الشيخ'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['audioq','مقتطفات صوتية'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد']];
 let tab='home',queue=[],qi=-1,repeat=false,player=null,ready=false,pendingId=null,q='';
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let favs=LS('favs',[]),lists=LS('lists',{'قائمتي':[]}),resume=LS('resume',{});
 const save=()=>{localStorage.setItem('favs',JSON.stringify(favs));localStorage.setItem('lists',JSON.stringify(lists))};
-window.NOVIDEO=true;window.VBAK={};DATA.audio=window.AUDIO||[];DATA.clips=window.CLIPS||[];DATA.extra=[];{const sn={};['latest','library','khutab','fard','top','complete'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(/خسوف|كسوف/.test(x.t)&&x.d>0&&!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}}));DATA.lectures.forEach(x=>{if(!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}})}const all={};['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','audio','extra'].forEach(k=>DATA[k].forEach(x=>all[x.id]=all[x.id]||x));
+window.NOVIDEO=true;window.VBAK={};DATA.audio=window.AUDIO||[];DATA.audioq=DATA.audio.filter(x=>x.c=='q');DATA.clips=window.CLIPS||[];DATA.extra=[];{const sn={};['latest','library','khutab','fard','top','complete'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(/خسوف|كسوف/.test(x.t)&&x.d>0&&!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}}));DATA.lectures.forEach(x=>{if(!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}})}const all={};['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','audio','extra'].forEach(k=>DATA[k].forEach(x=>all[x.id]=all[x.id]||x));
 if(window.NOVIDEO){['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','extra','clips'].forEach(k=>{window.VBAK[k]=DATA[k];DATA[k]=[]});DATA.latest=DATA.audio.slice().sort((a,b)=>(b.k||'0').localeCompare(a.k||'0')).slice(0,40)}
 const fmt=s=>{if(!s)return'';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')};
 const views=v=>v>=1e6?(v/1e6).toFixed(1)+' مليون':v>=1e3?Math.round(v/1e3)+' ألف':v;
@@ -242,12 +242,13 @@ function render(){nav();const v=$('#view');let h='';document.body.classList.togg
  else if(tab=='latest'){h=`<h2>آخر الإضافات</h2>`+DATA.latest.map(arow).join('');queueSrc=()=>DATA.latest}
  else if(tab=='extra'){h=`<h2>الدروس والمحاضرات</h2>`+(DATA.lectures.length?listHTML(DATA.lectures):'<div class="empty">لا توجد مقاطع</div>')}
  else if(tab=='read'){if(qsurah){h=`<button class="back" data-rback="1">→ السور</button><h2>${esc(DATA.mushaf[qsurah-1].t)}</h2><div class="qpage" id="qpg"><div class="empty">جارٍ تحميل السورة...</div></div>`;setTimeout(()=>loadSurah(qsurah),0)}else{h=`<h2>قراءة القرآن الكريم</h2><div class="grid">`+DATA.mushaf.map((x,i)=>`<div class="surah" data-surah="${i+1}">${esc(x.t)}<small>${i+1}</small></div>`).join('')+`</div>`}}
- else if(tab=='more'){const R=[['audio','الفروض صوتاً','تسجيلات كاملة تعمل في الخلفية'],['audiot','التراويح صوتاً','ليالي التراويح تعمل في الخلفية'],['khutab','الخطب',''],['about','نبذة عن الشيخ','السيرة والتعليم والجوائز']];h=`<h2>المزيد</h2>`+R.map(([k,n,x])=>`<div class="mrow" data-go="${k}"><span>${n}${x?` <small>· ${x}</small>`:''}</span><span>‹</span></div>`).join('')+`<h2>التطبيق</h2><div class="mrow" id="minst"><span>تثبيت التطبيق</span><span>‹</span></div><div class="mrow" id="mmode"><span>الوضع الليلي</span><span>‹</span></div>`}
+ else if(tab=='more'){const R=[['audio','الفروض صوتاً','تسجيلات كاملة تعمل في الخلفية'],['audiot','التراويح صوتاً','ليالي التراويح تعمل في الخلفية'],['audioq','مقتطفات صوتية','تلاوات قصيرة'],['khutab','الخطب',''],['about','نبذة عن الشيخ','السيرة والتعليم والجوائز']];h=`<h2>المزيد</h2>`+R.map(([k,n,x])=>`<div class="mrow" data-go="${k}"><span>${n}${x?` <small>· ${x}</small>`:''}</span><span>‹</span></div>`).join('')+`<h2>التطبيق</h2><div class="mrow" id="minst"><span>تثبيت التطبيق</span><span>‹</span></div><div class="mrow" id="mmode"><span>الوضع الليلي</span><span>‹</span></div>`}
  else if(tab=='library'){const r=DATA.library.filter(x=>!q||x.t.includes(q));h=searchBox('ابحث عن سورة أو تلاوة...')+`<div id="res">${listHTML(r.slice(0,80))}</div>`+(r.length>80?`<div class="empty">يظهر أول 80 من ${r.length}، استخدم البحث للتضييق</div>`:'');}
 
  else if(tab=='khutab'){h=`<h2>الخطب</h2><div class="note">خطب الجمعة والمناسبات.</div>`+(DATA.khutab.length||DATA.audio.some(x=>x.c=='k')?((fyear?'':khAudio())+fardHTML('khutab')):'<div class="empty">لا توجد خطب منشورة للشيخ في قنواته الرسمية حتى الآن. ستُضاف هنا عند توفرها.</div>')}
  else if(tab=='fard'){h=`<h2>تلاوات الفروض</h2>`+vtog()+(fmode=='a'?`<div class="note">تسجيلات صوتية كاملة من الحرم المكي، تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f'):`<div class="note">مقاطع فيديو لصلوات لا يتوفر لها تسجيل صوتي بعد. كل صلاة لها تسجيل صوتي تجدها في «تسجيلات صوتية»، وهناك تعمل في الخلفية.</div>`+fardHTML())}
  else if(tab=='audiot'){tab='taraweeh';return render()}
+ else if(tab=='audioq'){h=`<h2>مقتطفات صوتية</h2><div class="note">مقاطع قصيرة من تلاوات الشيخ، تعمل في الخلفية.</div>`+DATA.audioq.map(arow).join('')}
  else if(tab=='audio'){h=`<h2>الفروض صوتاً</h2><div class="note">تسجيلات صوتية كاملة لصلوات الشيخ الوليد الشمسان في الحرم المكي. تعمل في الخلفية وعلى شاشة القفل.</div>`+audioHTML('f')}
  else if(tab=='taraweeh'){h=`<h2>تلاوات التراويح</h2><div class="note">اختر عام رمضان، ثم ليالي التراويح أو الروائع أو السور المكتملة أو الأدعية. كل ليلة تظهر مرة واحدة، والصوتي يعمل في الخلفية.</div>`+taraTab()}
  else if(tab=='releases'){h=`<h2>الإصدارات</h2>`+fardHTML('releases')}
