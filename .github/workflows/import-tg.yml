@@ -19,6 +19,7 @@ jobs:
           mkdir -p audio/f t3; gh release download tg3 -R "$GITHUB_REPOSITORY" -D t3 --clobber
           for f in t3/*; do n=$(basename "$f" | sed -E 's/^[0-9]+-//; s/^f//'); mv -f "$f" "audio/f/$n"; done; rm -rf t3
           mkdir -p audio/t; gh release download tg4 -R "$GITHUB_REPOSITORY" -D audio/t --clobber
+          cd audio/t; for f in *; do n=$(echo "$f" | sed -E 's/^[0-9]+-//'); [ "$f" != "$n" ] && mv -f "$f" "$n"; done; cd ../..
           cd audio/tg; for f in *; do n=$(echo "$f" | sed -E 's/^[0-9]+-//'); [ "$f" != "$n" ] && mv -n "$f" "$n"; done; cd ../..
           ls audio/tg | wc -l; du -sh audio/tg
       - run: |
