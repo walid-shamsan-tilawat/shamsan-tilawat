@@ -18,11 +18,10 @@ jobs:
           for f in t2/*; do n=$(basename "$f" | sed -E 's/^[0-9]+-//; s/^tgfix_//'); mv -f "$f" "audio/tg/$n"; done; rm -rf t2
           mkdir -p audio/f t3; gh release download tg3 -R "$GITHUB_REPOSITORY" -D t3 --clobber
           for f in t3/*; do n=$(basename "$f" | sed -E 's/^[0-9]+-//; s/^f//'); mv -f "$f" "audio/f/$n"; done; rm -rf t3
+          mkdir -p audio/t; gh release download tg4 -R "$GITHUB_REPOSITORY" -D audio/t --clobber
           cd audio/tg; for f in *; do n=$(echo "$f" | sed -E 's/^[0-9]+-//'); [ "$f" != "$n" ] && mv -n "$f" "$n"; done; cd ../..
           ls audio/tg | wc -l; du -sh audio/tg
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add -A audio; git commit -m "add audio" && git push
 # run w
-# run 1796255130
-# run 1796307847
