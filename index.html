@@ -207,15 +207,15 @@ setTimeout(go,3000)})();
  <button data-tb="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.8" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.8" style="fill:currentColor;stroke:none"/></svg>المزيد</button>
 </div>
 <script src="data.js"></script>
-<script src="fard.js?v=30"></script>
-<script src="tar.js?v=30"></script>
+<script src="fard.js?v=31"></script>
+<script src="tar.js?v=31"></script>
 <script>(function(){const sn={},L=[];['fard','taraweeh','complete','shorts','khutab','lectures'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(!sn[x.id]){sn[x.id]=1;L.push(x)}}));DATA.library=L})()</script>
-<script src="recs1.js?v=30" onerror="window.AUDIO=[]"></script>
-<script src="recs2.js?v=30" onerror="void 0"></script>
-<script src="recs3.js?v=30" onerror="void 0"></script>
-<script src="roster.js?v=30" onerror="window.ROSTER=null"></script>
-<script src="hide.js?v=30" onerror="void 0"></script>
-<script src="clips.js?v=30" onerror="void 0"></script>
+<script src="recs1.js?v=31" onerror="window.AUDIO=[]"></script>
+<script src="recs2.js?v=31" onerror="void 0"></script>
+<script src="recs3.js?v=31" onerror="void 0"></script>
+<script src="roster.js?v=31" onerror="window.ROSTER=null"></script>
+<script src="hide.js?v=31" onerror="void 0"></script>
+<script src="clips.js?v=31" onerror="void 0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const tabs=[['home','الرئيسية'],['about','نبذة عن الشيخ'],['latest','آخر الإضافات'],['library','التلاوات'],['khutab','الخطب'],['fard','الفروض'],['audio','الفروض صوتاً'],['audiot','التراويح صوتاً'],['audiom','السور الكاملة'],['audioq','مقتطفات صوتية'],['taraweeh','التراويح'],['releases','الإصدارات'],['top','الأكثر استماعاً'],['extra','منوعات'],['shorts','اللقطات'],['mushaf','السور الكاملة'],['fav','المفضلة'],['read','قراءة القرآن'],['more','المزيد']];
@@ -224,7 +224,7 @@ const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){retu
 let favs=LS('favs',[]),lists=LS('lists',{'قائمتي':[]}),resume=LS('resume',{});
 const save=()=>{localStorage.setItem('favs',JSON.stringify(favs));localStorage.setItem('lists',JSON.stringify(lists))};
 window.NOVIDEO=true;window.VBAK={};DATA.audio=window.AUDIO||[];DATA.audioq=DATA.audio.filter(x=>x.c=='q');DATA.audiom=DATA.audio.filter(x=>x.c=='m');DATA.clips=window.CLIPS||[];DATA.extra=[];{const sn={};['latest','library','khutab','fard','top','complete'].forEach(k=>(DATA[k]||[]).forEach(x=>{if(/خسوف|كسوف/.test(x.t)&&x.d>0&&!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}}));DATA.lectures.forEach(x=>{if(!sn[x.id]){sn[x.id]=1;DATA.extra.push(x)}})}const all={};['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','audio','extra'].forEach(k=>DATA[k].forEach(x=>all[x.id]=all[x.id]||x));
-if(window.NOVIDEO){['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','extra'].forEach(k=>{window.VBAK[k]=DATA[k];DATA[k]=[]});DATA.latest=DATA.audio.slice().sort((a,b)=>(b.k||'0').localeCompare(a.k||'0')).slice(0,40)}
+if(window.NOVIDEO){['latest','library','top','complete','mushaf','shorts','khutab','lectures','fard','taraweeh','releases','extra','clips'].forEach(k=>{window.VBAK[k]=DATA[k];DATA[k]=[]});DATA.latest=DATA.audio.slice().sort((a,b)=>(b.k||'0').localeCompare(a.k||'0')).slice(0,40)}
 const fmt=s=>{if(!s)return'';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')};
 const views=v=>v>=1e6?(v/1e6).toFixed(1)+' مليون':v>=1e3?Math.round(v/1e3)+' ألف':v;
 const clean=t=>t.replace(/#\S+/g,'').replace(/\s*\|\s*/g,' · ').replace(/\s*[·\-،]?\s*\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}/g,'').replace(/\s*·?\s*(?:المصدر|مصدر)\s*:?[^·]*/g,'').trim();
