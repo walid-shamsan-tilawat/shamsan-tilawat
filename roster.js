@@ -1,1 +1,1 @@
-window.ROSTER={"from":"2026-12-20","to":"2026-12-26","lead":[],"reserve":[],"src":"moathemam/13868"};
+window.ROSTER={"from":"2026-12-27","to":"2027-01-02","lead":["الفجر"],"reserve":["الظهر","العشاء"],"src":"moathemam/13896"};
